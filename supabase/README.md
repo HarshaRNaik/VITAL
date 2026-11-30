@@ -60,7 +60,7 @@ enabled, registration asks the user to confirm their address before signing in.
 - Workout reward keys must match the canonical workout session key.
 - Supabase Auth endpoints have provider-side rate limits. Configure and review
   sign-in, sign-up, email/SMS delivery, and token verification limits under
-  Authentication â†’ Rate Limits in the deployed project. The Express server's
+  Authentication -> Rate Limits in the deployed project. The Express server's
   rate limiter protects only that legacy API; the browser app calls Supabase
   directly.
 - The legacy Express API's rate limiter uses its default in-process store.
@@ -80,7 +80,7 @@ enabled, registration asks the user to confirm their address before signing in.
 
 The SQL tests create two temporary auth users, verify owner reads across all
 private record types, verify the second user cannot read the first user's
-records, and verify a cross-user workout update cannot change the ownerâ€™s row.
+records, and verify a cross-user workout update cannot change the owner's row.
 Run against a local Supabase stack:
 
 ```powershell

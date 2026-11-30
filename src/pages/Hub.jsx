@@ -148,7 +148,9 @@ export default function Hub() {
             {' '}One session at a time.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link to="/fitness" className="btn min-h-12 px-5">Open training library <span aria-hidden="true">↗</span></Link>
+            <Link to="/plans" className="btn min-h-12 px-5">Personal plans <span aria-hidden="true">📋</span></Link>
+            <Link to="/calendar" className="btn-ghost min-h-12 border-cyan-200/20 text-cyan-200 hover:text-white">Calendar 📅</Link>
+            <Link to="/fitness" className="btn-ghost min-h-12">Training library <span aria-hidden="true">↗</span></Link>
             <Link to="/profile" className="btn-ghost min-h-12">Player status</Link>
             {nextQuest && <p className="text-xs text-gray-400">Next objective: <span className="font-semibold text-cyan-100">{nextQuest.label}</span></p>}
           </div>

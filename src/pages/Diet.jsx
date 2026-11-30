@@ -102,7 +102,7 @@ export default function Diet() {
   }, [user])
 
   useEffect(() => {
-    if (!user) { setPlans([]); return undefined }
+    if (!user) return undefined
     let active = true
     coachApi.nutritionPlans.list().then((items) => { if (active) setPlans(items) }).catch((error) => {
       console.error('Failed to load saved nutrition plans:', error)
@@ -205,15 +205,15 @@ export default function Diet() {
   function mealIcon(type) {
     switch (type) {
       case 'Breakfast':
-        return 'ðŸŒ…'
+        return '🌅'
       case 'Lunch':
-        return 'â˜€ï¸'
+        return '☀️'
       case 'Dinner':
-        return 'ðŸŒ™'
+        return '🌙'
       case 'Snack':
-        return 'ðŸŽ'
+        return '🍎'
       default:
-        return 'ðŸ½ï¸'
+        return '🍽️'
     }
   }
 
@@ -232,7 +232,7 @@ export default function Diet() {
           </p>
 
           <h1 className="mt-2 text-2xl md:text-3xl font-bold">
-            Fuel your body. ðŸ¥—
+            Fuel your body. 🥗
           </h1>
 
           <p className="mt-1 max-w-xl text-sm text-gray-400">
@@ -262,7 +262,7 @@ export default function Diet() {
               </p>
             </div>
 
-            <span className="text-xl">ðŸ”¥</span>
+            <span className="text-xl">🔥</span>
           </div>
 
           <div className="progress-track mt-3" role="progressbar" aria-label="Daily calorie target" aria-valuemin="0" aria-valuemax={activeTargets.calories} aria-valuenow={totalCalories}>
@@ -286,7 +286,7 @@ export default function Diet() {
               </p>
             </div>
 
-            <span className="text-xl">ðŸ¥©</span>
+            <span className="text-xl">🥩</span>
           </div>
 
           <p className="mt-2 text-[11px] text-gray-500">{activeTargets.protein === null ? 'Today' : `${totalProtein} / ${activeTargets.protein} g target`}</p>
@@ -307,7 +307,7 @@ export default function Diet() {
               </p>
             </div>
 
-            <span className="text-xl">ðŸš</span>
+            <span className="text-xl">🍚</span>
           </div>
 
           <p className="mt-2 text-[11px] text-gray-500">{activeTargets.carbs === null ? 'Today' : `${totalCarbs} / ${activeTargets.carbs} g target`}</p>
@@ -328,7 +328,7 @@ export default function Diet() {
               </p>
             </div>
 
-            <span className="text-xl">ðŸ¥‘</span>
+            <span className="text-xl">🥑</span>
           </div>
 
           <p className="mt-2 text-[11px] text-gray-500">{activeTargets.fat === null ? 'Today' : `${totalFat} / ${activeTargets.fat} g target`}</p>
@@ -347,11 +347,11 @@ export default function Diet() {
                 {editId ? 'EDIT MEAL' : 'LOG FUEL'}
               </h2>
 
-              <p className="mt-1 text-xs text-gray-500">{editId ? 'Update your meal information' : 'Record what you have eaten Â· daily totals update from todayâ€™s entries'}</p>
+              <p className="mt-1 text-xs text-gray-500">{editId ? 'Update your meal information' : 'Record what you have eaten · daily totals update from today’s entries'}</p>
             </div>
 
             <span className="text-xl">
-              {editId ? 'âœï¸' : 'ðŸ¥—'}
+              {editId ? '✏️' : '🥗'}
             </span>
           </div>
 
@@ -422,7 +422,7 @@ export default function Diet() {
           {feedback && <p role="status" className={`mb-3 text-sm ${feedback.startsWith('Could not') ? 'text-red-300' : 'text-good'}`}>{feedback}</p>}
           <div className="flex gap-2 pt-1">
             <button className="btn min-h-11 flex-1" disabled={saving}>
-              {saving ? 'Savingâ€¦' : editId ? 'Save changes' : 'Add meal (+10 XP)'}
+              {saving ? 'Saving…' : editId ? 'Save changes' : 'Add meal (+10 XP)'}
             </button>
 
             {editId && (
@@ -451,15 +451,15 @@ export default function Diet() {
                 MEAL HISTORY
               </h2>
 
-              <p className="mt-1 text-xs text-gray-500">Your recorded meals Â· daily nutrition totals above show today only</p>
+              <p className="mt-1 text-xs text-gray-500">Your recorded meals · daily nutrition totals above show today only</p>
             </div>
 
-            <span className="text-xl">ðŸ“‹</span>
+            <span className="text-xl">📋</span>
           </div>
 
           {list.length === 0 ? (
             <div className="rounded-xl border border-dashed border-white/10 p-8 text-center">
-              <div className="text-4xl">ðŸ¥—</div>
+              <div className="text-4xl">🥗</div>
 
               <p className="mt-3 font-semibold">
                 No meals yet
@@ -489,12 +489,12 @@ export default function Diet() {
                       </p>
 
                       <p className="mt-0.5 text-xs text-gray-500">
-                        {m.type} Â· {m.date}
+                        {m.type} · {m.date}
                       </p>
 
                       <div className="mt-1 flex flex-wrap gap-x-3 text-xs text-gray-400">
                         <span>
-                          ðŸ”¥ {m.calories} kcal{m.nutritionEstimated ? ' Â· estimate' : ''}
+                          🔥 {m.calories} kcal{m.nutritionEstimated ? ' · estimate' : ''}
                         </span>
 
                         <span>

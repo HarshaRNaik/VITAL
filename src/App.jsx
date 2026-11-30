@@ -16,6 +16,8 @@ const Workout = lazy(() => import('./pages/Workout'))
 const GymWorkout = lazy(() => import('./pages/GymWorkout'))
 const Coach = lazy(() => import('./pages/Coach'))
 const LandingPage = lazy(() => import('./pages/LandingPage'))
+const PersonalPlans = lazy(() => import('./pages/PersonalPlans'))
+const WorkoutCalendar = lazy(() => import('./pages/WorkoutCalendar'))
 
 export default function App() {
   return (
@@ -27,6 +29,8 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/dashboard" element={<ProtectedRoute><Hub /></ProtectedRoute>} />
           <Route path="/workout" element={<Workout />} />
+          <Route path="/plans" element={<ProtectedRoute><PersonalPlans /></ProtectedRoute>} />
+          <Route path="/calendar" element={<ProtectedRoute><WorkoutCalendar /></ProtectedRoute>} />
           <Route path="/coach" element={<ProtectedRoute><Coach /></ProtectedRoute>} />
           <Route path="/workout/gym" element={<ProtectedRoute><GymWorkout /></ProtectedRoute>} />
           <Route path="/diet" element={<ProtectedRoute><Diet /></ProtectedRoute>} />

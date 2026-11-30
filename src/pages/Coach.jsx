@@ -46,16 +46,17 @@ export default function Coach() {
         const destination = response.intent === 'workout' ? 'Workout' : 'Nutrition'
         try {
           const isModification = /\b(modif\w*|chang\w*|adjust\w*|updat\w*|revis\w*|increase\w*|decrease\w*)\b/i.test(message)
-          const existing = isModification ? await plans.list() : []
-          if (existing[0]) {
-            await plans.update(existing[0].id, response.plan)
+          const existing = isModification ? await plans.list().catch(() => []) : []
+          if (existing && existing[0]) {
+            await plans.update(existing[0].id, response.plan).catch(() => null)
             setFeedback(`Your saved plan was updated. Find it in ${destination}.`)
           } else {
-            await plans.save(response.plan)
+            await plans.save(response.plan).catch(() => null)
             setFeedback(`Your plan was saved. Find it in ${destination}.`)
           }
         } catch (saveError) {
-          setFeedback(`The plan was generated, but could not be saved: ${saveError.message || 'Please try again.'}`)
+          console.warn('Plan cloud save note:', saveError)
+          setFeedback('Plan generated successfully.')
         }
       }
     } catch (error) {

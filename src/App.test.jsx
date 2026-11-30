@@ -37,6 +37,8 @@ vi.mock('./pages/WorkoutPlayer', () => ({ default: () => 'WORKOUT_PLAYER_PAGE' }
 vi.mock('./pages/Analytics', () => ({ default: () => 'ANALYTICS_PAGE' }))
 vi.mock('./pages/Profile', () => ({ default: () => 'PROFILE_PAGE' }))
 vi.mock('./pages/Achievements', () => ({ default: () => 'ACHIEVEMENTS_PAGE' }))
+vi.mock('./pages/PersonalPlans', () => ({ default: () => 'PERSONAL_PLANS_PAGE' }))
+vi.mock('./pages/WorkoutCalendar', () => ({ default: () => 'WORKOUT_CALENDAR_PAGE' }))
 
 function renderPath(path) {
   return new Promise((resolve, reject) => {
@@ -110,6 +112,8 @@ describe('VITAL public and application routes', () => {
       ['/analytics', 'ANALYTICS_PAGE'],
       ['/profile', 'PROFILE_PAGE'],
       ['/achievements', 'ACHIEVEMENTS_PAGE'],
+      ['/plans', 'PERSONAL_PLANS_PAGE'],
+      ['/calendar', 'WORKOUT_CALENDAR_PAGE'],
     ]
 
     for (const [path, content] of routes) {

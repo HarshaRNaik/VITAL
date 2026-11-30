@@ -751,6 +751,8 @@ const hydrationLogs = loggedCollection('hydration_logs', hydrationLogSchema, (it
   recorded_on: item.date,
 }), 'recorded_on', (item) => ({ ...camelize(item), date: item.recordedOn }))
 
+export { bodyMeasurements }
+
 export const fitnessTrackingApi = {
   bodyMeasurements,
   activitySessions,

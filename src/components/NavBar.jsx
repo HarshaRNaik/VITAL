@@ -7,6 +7,8 @@ const links = [
   { to: '/coach', label: 'AI Coach', icon: '✦' },
   { to: '/dashboard', label: 'Dashboard', icon: '⌂' },
   { to: '/workout', label: 'Workout', icon: '◇' },
+  { to: '/plans', label: 'Plans', icon: '📋' },
+  { to: '/calendar', label: 'Calendar', icon: '📅' },
   { to: '/diet', label: 'Nutrition', icon: '◈' },
   { to: '/analytics', label: 'Analytics', icon: '▥' },
   { to: '/profile', label: 'Status', icon: '◉' },
@@ -35,13 +37,13 @@ export default function NavBar() {
             to={l.to}
             end
             className={({ isActive }) =>
-              `${l.to === '/login' ? 'hidden md:flex' : 'flex'} system-nav-link min-h-12 min-w-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-lg border border-transparent px-1 text-[9px] transition-colors md:min-h-11 md:flex-initial md:flex-row md:justify-start md:gap-3 md:px-3 md:text-sm ${
+              `${l.to === '/login' ? 'hidden md:flex' : 'flex'} system-nav-link min-h-12 min-w-[48px] flex-1 flex-col items-center justify-center gap-0.5 rounded-lg border border-transparent px-1 text-[9px] transition-colors md:min-h-11 md:flex-initial md:flex-row md:justify-start md:gap-3 md:px-3 md:text-sm ${
                 isActive ? 'font-bold' : 'text-gray-400 hover:border-white/10 hover:bg-white/[0.04] hover:text-white'
               }`
             }
           >
             <span aria-hidden="true" className="text-base md:text-sm">{l.icon}</span>
-            {l.label}
+            <span className="truncate">{l.label}</span>
           </NavLink>
         ))}
       </div>

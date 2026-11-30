@@ -612,12 +612,15 @@ export default function GymWorkout() {
                 const movement = MOVEMENTS.find((item) => item.id === exercise.exerciseId) || { ...exercise, emoji: '🏋️' }
                 const previous = completedSessions.find((session) => session.exercises.some((item) => item.exerciseId === exercise.exerciseId))
                   ?.exercises.find((item) => item.exerciseId === exercise.exerciseId)
-                return <article key={`${exercise.exerciseId}-${exerciseIndex}`} className="card space-y-4">
+                return <article key={`${exercise.exerciseId}-${exerciseIndex}`} className="card gym-log-exercise-card space-y-4 overflow-hidden border-violet-200/10 bg-gradient-to-br from-white/[0.045] to-transparent">
+                  {movement.animationSrc && <div className="gym-log-exercise-visual -mx-4 -mt-4 overflow-hidden border-b border-violet-200/10 bg-[#08111d]">
+                    <ExerciseAnimation exercise={{ ...movement, duration: 0, sets: exercise.sets.length, reps: exercise.sets[0]?.reps ?? 0 }} />
+                  </div>}
                   <div className="flex items-start gap-3">
-                    <ExerciseAnimation exercise={{ ...movement, duration: 0, sets: exercise.sets.length, reps: exercise.sets[0]?.reps ?? 0 }} compact />
+                    {!movement.animationSrc && <ExerciseAnimation exercise={{ ...movement, duration: 0, sets: exercise.sets.length, reps: exercise.sets[0]?.reps ?? 0 }} compact />}
                     <div className="min-w-0 flex-1">
                       <p className="text-xs text-violet-200">{exercise.focus} · {exercise.equipment}</p>
-                      <h2 className="mt-1 text-lg font-bold text-white">{exercise.exerciseName}</h2>
+                      <h2 className="mt-1 text-xl font-bold text-white">{exercise.exerciseName}</h2>
                       <label className="sr-only" htmlFor={`exercise-notes-${exerciseIndex}`}>Notes for {exercise.exerciseName}</label>
                       <input id={`exercise-notes-${exerciseIndex}`} value={exercise.notes} maxLength={500} placeholder="Exercise notes (optional)" onChange={(event) => updateExercise(exerciseIndex, { notes: event.target.value })} className="mt-2 min-h-10 w-full rounded-lg border border-white/10 bg-black/20 px-3 text-sm text-white" />
                     </div>
@@ -672,9 +675,10 @@ export default function GymWorkout() {
                   <label className="sr-only" htmlFor="gym-muscle-filter">Filter by muscle group</label>
                   <select id="gym-muscle-filter" value={muscle} onChange={(event) => setMuscle(event.target.value)} className="min-h-11 rounded-lg border border-white/10 bg-[#111c2a] px-3 text-sm text-white">{muscleGroups.map((group) => <option key={group}>{group}</option>)}</select>
                 </div>
-                <ul className="mt-3 grid max-h-80 gap-2 overflow-auto sm:grid-cols-2">
+                <ul className="mt-3 grid max-h-[28rem] gap-2 overflow-auto pr-1 sm:grid-cols-2">
                   {availableExercises.filter((item) => !active.exercises.some((exercise) => exercise.exerciseId === item.id)).map((item) => <li key={item.id}>
-                    <button type="button" onClick={() => addExercise(item)} className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3 text-left hover:border-violet-200/30">
+                    <button type="button" onClick={() => addExercise(item)} className="group flex min-h-16 w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.025] p-2 text-left transition-colors hover:border-violet-200/30 hover:bg-violet-200/[0.04]">
+                      {item.animationSrc && <img src={item.animationSrc} alt="" loading="lazy" decoding="async" className="h-14 w-14 shrink-0 rounded-lg border border-white/10 bg-black/30 object-cover" />}
                       <span className="min-w-0"><span className="block truncate text-sm font-semibold text-white">{item.name}</span><span className="block truncate text-xs text-gray-400">{item.focus} · {item.equipment}</span></span><span aria-hidden="true" className="text-violet-200">＋</span>
                     </button>
                   </li>)}
